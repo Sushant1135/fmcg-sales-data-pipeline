@@ -91,3 +91,5 @@ the CSVs). It does **not** test Delta Lake or Databricks itself.
 Use case and architecture: [codebasics](https://www.youtube.com/@codebasics), from their video
 [End to End Data Engineering Project using Databricks Free Edition](https://youtu.be/U6ZUKWdfSLY).
 Their original code and dataset are not included here; get them from the links in the video description.
+
+Icons in the architecture diagram: [Lucide](https://lucide.dev) (ISC licence).

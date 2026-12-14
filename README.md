@@ -3,7 +3,15 @@
 An end-to-end pipeline on Databricks for this situation: a large company (**Atlas Sports**) acquires a
 small one (**FuelBar**), and both companies' sales must be reported from one place.
 
-**Stack:** Python, SQL, PySpark, Databricks, Delta Lake, Medallion architecture
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-003B57?style=for-the-badge) ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4?style=for-the-badge) ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge) ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+
+| Tool | Used for |
+|---|---|
+| Python, PySpark | Ingestion and cleaning notebooks |
+| SQL | Sales view and analytical queries |
+| Databricks | Notebooks, volumes and catalog |
+| Delta Lake | Tables and `MERGE` upserts |
+| Matplotlib | Report images in this README |
 
 
 ## Architecture
@@ -35,7 +43,7 @@ notebooks/
   1_setup/                         utilities, catalog setup, date dimension
   2_dimension_data_processing/     customers, products, pricing
   3_fact_data_processing/          full load, incremental load
-  4_analytics/                     denormalised view, dashboard queries
+  4_analytics/                     SQL view and analytical queries
 tests/                             local test and report images
 docs/                              architecture, dashboard and report images
 ```
@@ -53,11 +61,11 @@ docs/                              architecture, dashboard and report images
 | 4 | `2_dimension_data_processing/2_products_data_processing` | Spelling, variant, `product_code` |
 | 5 | `2_dimension_data_processing/3_pricing_data_processing` | Date formats, bad prices |
 | 6 | `3_fact_data_processing/1_full_load_fact` | July to November 2025 |
-| 7 | `4_analytics/1_denormalised_views` | View for dashboard and Genie |
+| 7 | `4_analytics/1_denormalised_views` | SQL view for dashboard and Genie |
 | 8 | `3_fact_data_processing/2_incremental_load_fact` | December arrives |
 
 For orchestration, create a Job with tasks 3 to 8 in sequence (run 1 and 2 by hand, since 1 resets everything).
-For the dashboard, use the queries in `notebooks/4_analytics/dashboard_queries.sql`.
+For the dashboard, run `4_analytics/2_analytical_queries` and use its queries.
 
 The tutorial lands files in Amazon S3. This repo uses a Unity Catalog volume, so no AWS account is needed.
 

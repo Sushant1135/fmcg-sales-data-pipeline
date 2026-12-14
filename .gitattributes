@@ -1,0 +1,2 @@
+# GitHub hides SQL from the language bar unless told to count it
+*.sql linguist-detectable=true

@@ -5,9 +5,8 @@ small one (**FuelBar**), and both companies' sales must be reported from one pla
 
 **Stack:** Python, SQL, PySpark, Databricks, Delta Lake, Medallion architecture
 
-The use case and design follow the codebasics tutorial
-[End to End Data Engineering Project using Databricks Free Edition](https://youtu.be/U6ZUKWdfSLY).
-The code and the synthetic data in this repo are written separately; company names are made up.
+Built after a codebasics tutorial (see [Credits](#credits)). The code and synthetic data are written separately
+and company names are made up.
 
 ## Architecture
 
@@ -22,7 +21,7 @@ Think of a restaurant kitchen. **Bronze** is the delivery crate: keep it exactly
 
 ## Run it on Databricks Free Edition
 
-1. Workspace > Create > Git folder, and paste this repo's URL (a private repo needs GitHub linked first).
+1. Workspace > Create > Git folder, and paste this repo's URL.
 2. Run the notebooks in `notebooks/` in order:
 
 | Notebook | What it does |
@@ -63,3 +62,9 @@ python tests/run_local.py
 The test runs the notebook code on local Spark with Parquet tables and a stand-in for `MERGE`.
 It checks the pipeline logic (monthly totals match daily, reruns change nothing, totals match
 the CSVs). It does **not** test Delta Lake or Databricks itself.
+
+## Credits
+
+Use case and architecture: [codebasics](https://www.youtube.com/@codebasics), from their video
+[End to End Data Engineering Project using Databricks Free Edition](https://youtu.be/U6ZUKWdfSLY).
+Their original code and dataset are not included here; get them from the links in the video description.

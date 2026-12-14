@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 spark-warehouse/
 metastore_db/
+docs/results.md

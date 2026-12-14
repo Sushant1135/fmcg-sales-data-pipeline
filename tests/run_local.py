@@ -4,11 +4,12 @@ Tables are stored as Parquet and MERGE is replaced by an equivalent stand-in, so
 tests the pipeline logic, not Delta Lake itself (run the notebooks on Databricks for that).
 
 pip install pyspark==3.5.3 delta-spark==3.2.1   (needs Java 17+)
-python tests/run_local.py
+python tests/run_local.py            # add --report to refresh the results in docs/
 """
 import csv
 import os
 import shutil
+import sys
 import tempfile
 from collections import defaultdict
 from pathlib import Path
@@ -50,17 +51,30 @@ class Widgets:
         return self.values[name]
 
 
+class Notebook:
+    def exit(self, message):
+        raise SystemExit(message)
+
+
 class DBUtils:
     widgets = Widgets()
+    notebook = Notebook()
 
 
-def run(name):
-    print("running", name)
+def run(path):
+    print("running", path)
     ns = {"spark": spark, "dbutils": DBUtils()}
-    os.chdir(REPO / "notebooks")
-    exec(compile(Path("_config.py").read_text(), "_config", "exec"), ns)
+    folder, name = path.split("/")
+    os.chdir(REPO / "notebooks" / folder)
+    exec(compile(Path("../1_setup/utilities.py").read_text(), "utilities", "exec"), ns)
     ns.update(TABLE_FORMAT="parquet", upsert=fake_upsert)
-    exec(compile(Path(f"{name}.py").read_text(), name, "exec"), ns)
+    try:
+        exec(compile(Path(f"{name}.py").read_text(), name, "exec"), ns)
+    except SystemExit as stop:
+        print(" ", stop)
+
+
+TABLES = ("bronze.orders", "silver.orders", "silver.orders_rejected", "gold.fact_orders")
 
 
 def total(table, where="1=1"):
@@ -77,26 +91,33 @@ def check_totals():
     assert child == merged, f"monthly totals drifted: {child} != {merged}"
 
 
-for nb in ("00_setup", "01_dim_customers", "02_dim_products", "03_dim_gross_price",
-           "04_fact_orders", "05_analytics_views"):
+DIMS = "2_dimension_data_processing"
+FACTS = "3_fact_data_processing"
+for nb in ("1_setup/1_setup_catalog", "1_setup/2_dim_date_table_creation",
+           f"{DIMS}/1_customer_data_processing", f"{DIMS}/2_products_data_processing",
+           f"{DIMS}/3_pricing_data_processing", f"{FACTS}/1_full_load_fact",
+           "4_analytics/1_denormalised_views"):
     run(nb)
 check_totals()
 assert total("fact_orders", "date = '2025-12-01'") is None
 assert count("spark_catalog.gold.dim_customers") == 32
 assert count("spark_catalog.gold.dim_products") == 32
 assert spark.table("spark_catalog.silver.customers").where("city IS NULL").count() == 0
+after_full = {t: count(f"spark_catalog.{t}") for t in TABLES}
+units_full = total("sb_fact_orders")
 
-run("06_simulate_new_files")
-run("04_fact_orders")
+run(f"{FACTS}/2_incremental_load_fact")
 check_totals()
 assert total("fact_orders", "date = '2025-12-01'") > 0
+after_incremental = {t: count(f"spark_catalog.{t}") for t in TABLES}
+units_incremental = total("sb_fact_orders")
 
 # Rerunning with no new files, and re-delivering an old file, must change nothing.
 before = (total("fact_orders"), count("spark_catalog.silver.orders"))
-run("04_fact_orders")
+run(f"{FACTS}/2_incremental_load_fact")
 raw = WORK / "raw/child/orders"
 shutil.copy(raw / "processed/orders_2025_12_01.csv", raw / "landing/orders_2025_12_01.csv")
-run("04_fact_orders")
+run(f"{FACTS}/2_incremental_load_fact")
 assert before == (total("fact_orders"), count("spark_catalog.silver.orders")), "rerun changed totals"
 
 # Independent check: recompute the valid quantity from the CSVs in plain Python.
@@ -111,11 +132,15 @@ for path in (REPO / "data/child/orders").rglob("*.csv"):
         seen.add(key)
 assert total("sb_fact_orders") == expected, f"{total('sb_fact_orders')} != {expected}"
 
-assert spark.sql("SELECT COUNT(*) FROM spark_catalog.gold.vw_sales WHERE revenue_inr IS NULL "
+assert spark.sql("SELECT COUNT(*) FROM spark_catalog.gold.vw_fact_orders_enriched WHERE total_amount_inr IS NULL "
                  "OR customer IS NULL OR product IS NULL").first()[0] == 0
 
-print("\nRows:", {t: count(f"spark_catalog.{t}") for t in (
-    "bronze.orders", "silver.orders", "silver.orders_rejected", "gold.fact_orders")})
+print("\nRows:", {t: count(f"spark_catalog.{t}") for t in TABLES})
 spark.table("spark_catalog.silver.orders_rejected").groupBy("reject_reason").count().show()
 print("Child units:", expected)
 print("ALL CHECKS PASSED")
+
+# ---------------- results for the README ----------------
+if "--report" in sys.argv:
+    from report import build_report
+    build_report(spark, after_full, after_incremental, units_full, units_incremental)

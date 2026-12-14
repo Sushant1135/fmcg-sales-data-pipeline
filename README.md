@@ -10,11 +10,7 @@ and company names are made up.
 
 ## Architecture
 
-```
-FuelBar CSVs --> Bronze (raw, as received) --> Silver (cleaned) --> Gold (parent's shape)
-                                                                      |
-                                    Atlas Sports Gold tables ---------+--> views --> dashboard
-```
+![Architecture: Source to Bronze, Silver, Gold and reporting](docs/architecture.png)
 
 Think of a restaurant kitchen. **Bronze** is the delivery crate: keep it exactly as it arrived.
 **Silver** is washed and chopped. **Gold** is the plated dish that people actually consume.
@@ -43,7 +39,7 @@ notebooks/
   3_fact_data_processing/          full load, incremental load
   4_analytics/                     denormalised view, dashboard queries
 tests/                             local test and report images
-docs/                              dashboard and report images
+docs/                              architecture, dashboard and report images
 ```
 
 ## Run it on Databricks Free Edition

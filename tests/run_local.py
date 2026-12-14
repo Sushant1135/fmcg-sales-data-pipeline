@@ -4,7 +4,7 @@ Tables are stored as Parquet and MERGE is replaced by an equivalent stand-in, so
 tests the pipeline logic, not Delta Lake itself (run the notebooks on Databricks for that).
 
 pip install pyspark==3.5.3 delta-spark==3.2.1   (needs Java 17+)
-python tests/run_local.py            # add --report to refresh the results in docs/
+python tests/run_local.py            # add --report to redraw the images in docs/
 """
 import csv
 import os
@@ -140,7 +140,7 @@ spark.table("spark_catalog.silver.orders_rejected").groupBy("reject_reason").cou
 print("Child units:", expected)
 print("ALL CHECKS PASSED")
 
-# ---------------- results for the README ----------------
+# ---------------- images for the README ----------------
 if "--report" in sys.argv:
     from report import build_report
     build_report(spark, after_full, after_incremental, units_full, units_incremental)

@@ -1,0 +1,21 @@
+customer_code,customer,market,platform,channel
+70000001,Atlas Retailer 01,India,Brick & Mortar,Retailer
+70000002,Atlas Retailer 02,USA,E-Commerce,Retailer
+70000003,Atlas Retailer 03,Germany,Brick & Mortar,Retailer
+70000004,Atlas Retailer 04,UK,Brick & Mortar,Distributor
+70000005,Atlas Retailer 05,India,Brick & Mortar,Distributor
+70000006,Atlas Retailer 06,USA,E-Commerce,Retailer
+70000007,Atlas Retailer 07,Germany,Brick & Mortar,Retailer
+70000008,Atlas Retailer 08,UK,Brick & Mortar,Retailer
+70000009,Atlas Retailer 09,India,Brick & Mortar,Distributor
+70000010,Atlas Retailer 10,USA,Brick & Mortar,Distributor
+70000011,Atlas Retailer 11,Germany,E-Commerce,Retailer
+70000012,Atlas Retailer 12,UK,E-Commerce,Distributor
+70000013,Atlas Retailer 13,India,E-Commerce,Retailer
+70000014,Atlas Retailer 14,USA,Brick & Mortar,Distributor
+70000015,Atlas Retailer 15,Germany,E-Commerce,Direct
+70000016,Atlas Retailer 16,UK,E-Commerce,Retailer
+70000017,Atlas Retailer 17,India,Brick & Mortar,Direct
+70000018,Atlas Retailer 18,USA,Brick & Mortar,Retailer
+70000019,Atlas Retailer 19,Germany,E-Commerce,Retailer
+70000020,Atlas Retailer 20,UK,E-Commerce,Direct

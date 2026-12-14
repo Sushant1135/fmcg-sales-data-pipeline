@@ -5,8 +5,6 @@ small one (**FuelBar**), and both companies' sales must be reported from one pla
 
 **Stack:** Python, SQL, PySpark, Databricks, Delta Lake, Medallion architecture
 
-Built after a codebasics tutorial (see [Credits](#credits)). The code and synthetic data are written separately
-and company names are made up.
 
 ## Architecture
 
@@ -86,10 +84,3 @@ The test runs the notebook code on local Spark with Parquet tables and a stand-i
 It checks the pipeline logic (monthly totals match daily, reruns change nothing, totals match
 the CSVs). It does **not** test Delta Lake or Databricks itself.
 
-## Credits
-
-Use case and architecture: [codebasics](https://www.youtube.com/@codebasics), from their video
-[End to End Data Engineering Project using Databricks Free Edition](https://youtu.be/U6ZUKWdfSLY).
-Their original code and dataset are not included here; get them from the links in the video description.
-
-Icons in the architecture diagram: [Lucide](https://lucide.dev) (ISC licence).
